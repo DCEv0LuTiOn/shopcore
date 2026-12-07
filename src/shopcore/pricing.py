@@ -1,7 +1,11 @@
-def calculate_total(items: list) -> float:
+from shopcore.models import CartItem 
+
+def calculate_total(items: list[CartItem]) -> float:
     total = 0
 
+
     for item in items:
-        total += item.get("price") * item.get("quantity")
+        total += item.price * item.quantity
 
     return total
+
